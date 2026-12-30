@@ -146,3 +146,33 @@ a.hcard:focus-visible{outline:2px solid var(--text);outline-offset:6px}
 .closer .cbtns a:first-child,.closer .cbtns a:hover{background:#fff;color:#111}
 @media (max-width:760px){.closer svg.court{opacity:.28;right:-45%}}
 @media (prefers-reduced-motion:reduce){.cv,.hcard .thumb > img{transition:none}}
+
+/* Nike: codes to themes to findings */
+.project .lenses .new{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.project .lenses .new b,.project .shift b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.project .prompt .shift b{color:#CFC9BE}.project .prompt .shift{font-size:16px}
+.project .cblock{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 30px 12px}
+.project .chead{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
+.project .chead h3{font-size:24px}.project .chead .cnt{margin-left:auto;color:var(--mute);font-size:15px}
+.project .chead .cnt b{color:var(--ink);font-size:20px}.project .chead .cnt i{font-style:normal;margin:0 4px}
+.project .cr{display:grid;grid-template-columns:minmax(0,1.25fr) 34px minmax(0,1fr) 34px minmax(0,1.25fr);gap:18px;align-items:center;border-top:1px solid var(--line);padding:16px 0}
+.project .cr.two{grid-template-columns:minmax(0,2.25fr) 34px minmax(0,1.25fr)}
+.project .cr.cols{border-top:0;padding:0 0 10px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.project .codes{display:flex;flex-wrap:wrap;gap:6px}
+.project .codes span{background:#E6E1D7;border-radius:8px;padding:5px 11px;font-size:14px;font-weight:500}
+.project .codes.quote span{background:transparent;border:1px solid #C9C1B3}
+.project .cr .th{font-weight:700;font-size:17px;line-height:1.3}
+.project .cr .fi{background:var(--soft);border-radius:12px;padding:12px 16px;font-size:15.5px;line-height:1.4}
+.project .meet{display:flex;flex-direction:column;gap:22px}
+.project .mrow{display:grid;grid-template-columns:minmax(0,1.3fr) 40px minmax(0,1fr);gap:24px;align-items:center}
+.project .mrow .from{display:flex;flex-direction:column;gap:8px}
+.project .mrow .from p{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:baseline;background:#2E2B27;border-radius:12px;padding:12px 18px;color:#EEEBE4}
+.project .mrow .from b{color:#D8F046;font-size:14px}
+.project .mrow .arr{--arc:#D8F046}
+.project .mrow .ins{background:#D8F046;border-radius:20px;padding:30px 32px;color:#1E1C1A}
+.project[data-view=nike] .s.dark .ins .lab{color:#1E1C1A}.project .mrow .ins h3{font-size:29px;line-height:1.15;margin-top:8px}
+.project[data-view=nike] .s.dark .callout{border-left-color:#D8F046}.project[data-view=nike] .s.dark .callout .m{color:#CFC9BE}
+.reflow .project .cr,.reflow .project .cr.two,.reflow .project .mrow{grid-template-columns:minmax(0,1fr);gap:10px}
+.reflow .project .cr.cols{display:none}.reflow .project .cr .arr,.reflow .project .mrow .arr{transform:rotate(90deg);margin-left:2px}
+.reflow .project .chead{flex-wrap:wrap;gap:4px 12px}.reflow .project .chead .cnt{margin-left:0;width:100%}.reflow .project .cblock{padding:20px 20px 8px}
+.cv.n svg{position:absolute;inset:0;width:100%;height:100%}
