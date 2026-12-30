@@ -38,7 +38,19 @@ client=card('usability','Client work',tc('#F6F7F9','#1F2430','#2F55A4','#586070'
 klass=card('beary','Class project','<img src="img/beary-poster.webp" alt="Meet Beary: a small white bear in a blue hat on a night sky background">','Beary','Conversational AI · Usability testing · Built with Claude','A companion that helps people living with bipolar disorder see their patterns and prepare for a visit.','Class project · HF 764 · Fall 2026')+card('nike','Class project',tc('#1E1C1A','#F5F3EE','#D8F046','#CFC9BE','Qualitative research · AI workflow','What makes clothing feel relevant?','And where does AI belong in finding out?'),'Nike','Interviews · Observation · Diary study · Prompting','Three qualitative methods on one brief, with the real prompts I used along the way.','Class project · HF 780 · Fall 2026')+card('rally','Class project',imgs['rally'],'Rally','User interviews · Competitive analysis · Product strategy','Exploring how routines, social support, and everyday movement shape activity, then translating the findings into a testable product concept.','Senior thesis · Jan – May 2026')+card('fuelem','Class project',imgs['fuelem'],'Fuel Em','Conversational UX · Exploratory feedback · AI interaction design','Designing a conversational assistant to support everyday fueling decisions, with attention to tone, trust, and appropriate boundaries.','Studio 7 · Jan – Apr 2026')
 i0=s.index('<div class="tabs" role="tablist"'); i1=s.index('</div></section>',i0)
 s=s[:i0]+f'<div class="tabs" role="tablist" aria-label="Projects"><button role="tab" id="tab-now" aria-selected="true" aria-controls="panel-now">Client work</button><button role="tab" id="tab-past" aria-selected="false" aria-controls="panel-past" tabindex="-1">Class projects</button></div><div class="grid" role="tabpanel" id="panel-now" aria-labelledby="tab-now">{client}</div><div class="grid" role="tabpanel" id="panel-past" aria-labelledby="tab-past" hidden>{klass}</div>'+s[i1:]
+coach=R.parent/'img'/'coach-gi.webp'
+BALL='<svg viewBox="0 0 400 400" role="img" aria-label="A basketball"><rect width="400" height="400" fill="#D9742B"/><g fill="none" stroke="#3A2113" stroke-width="7"><path d="M200 0V400M0 200H400M62 0C150 110 150 290 62 400M338 0C250 110 250 290 338 400"/></g></svg>'
+intro=(R/'intro.html').read_text().strip().replace('{{coach}}','<img src="img/coach-gi.webp" alt="Gianna coaching high school girls basketball">' if coach.exists() else BALL)
+if '<!--intro-->' in s: s=re.sub(r'<!--intro-->.*?<!--/intro-->',lambda m:intro,s,count=1,flags=re.S)
+else: s=re.sub(r'<div class="wrap intro">.*?</div>',lambda m:intro,s,count=1,flags=re.S)
+FLIP="""  // intro: flip between Gianna and Coach Gi
+  (function(){ var r=document.getElementById('intro'); if(!r) return; var c=r.querySelector('.fi-card'), b=r.querySelector('.fi-btn'), l=b.querySelector('span'), sides=r.querySelectorAll('.fi-side');
+    function flip(){ var on=r.classList.toggle('flipped'); c.setAttribute('aria-pressed',on); c.setAttribute('aria-label', on?'Flip the photo back to Gianna':'Flip the photo to meet Coach Gi'); l.textContent=on?'Back to Gianna':'Meet Coach Gi';
+      sides.forEach(function(x){ x.inert=(x.getAttribute('data-side')==='back')!==on; }); }
+    c.addEventListener('click',flip); b.addEventListener('click',flip); })();
+"""
 def shell(t):
+    if '// intro: flip' not in t: t=t.replace("  // tabs\n",FLIP+"  // tabs\n",1)
     css=(R/'additions.css').read_text()
     if '/* Added Dec 2026' in t: t=re.sub(r'\n/\* Added Dec 2026.*?(?=</style>)',lambda m:css,t,count=1,flags=re.S)
     else: k=t.index('</style>',t.index('.sr-only{position')); t=t[:k]+css+t[k:]
