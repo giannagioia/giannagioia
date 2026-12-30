@@ -43,14 +43,17 @@ BALL='<svg viewBox="0 0 400 400" role="img" aria-label="A basketball"><rect widt
 intro=(R/'intro.html').read_text().strip().replace('{{coach}}','<img src="img/coach-gi.webp" alt="Gianna coaching high school girls basketball">' if coach.exists() else BALL)
 if '<!--intro-->' in s: s=re.sub(r'<!--intro-->.*?<!--/intro-->',lambda m:intro,s,count=1,flags=re.S)
 else: s=re.sub(r'<div class="wrap intro">.*?</div>',lambda m:intro,s,count=1,flags=re.S)
-FLIP="""  // intro: flip between Gianna and Coach Gi
-  (function(){ var r=document.getElementById('intro'); if(!r) return; var c=r.querySelector('.fi-card'), b=r.querySelector('.fi-btn'), l=b.querySelector('span'), sides=r.querySelectorAll('.fi-side');
-    function flip(){ var on=r.classList.toggle('flipped'); c.setAttribute('aria-pressed',on); c.setAttribute('aria-label', on?'Flip the photo back to Gianna':'Flip the photo to meet Coach Gi'); l.textContent=on?'Back to Gianna':'Meet Coach Gi';
+FLIP="""  // intro: scrolling spins the photo from Gianna to Coach Gi
+  (function(){ var r=document.getElementById('intro'); if(!r) return; var st=r.querySelector('.fi-stage'), spin=r.querySelector('.fi-in'), sides=r.querySelectorAll('.fi-side'), still=matchMedia('(prefers-reduced-motion: reduce)'), q=0;
+    function draw(){ q=0; var room=r.offsetHeight-st.offsetHeight; if(room<=0) return;
+      var p=Math.min(1,Math.max(0,(20-r.getBoundingClientRect().top)/room)), k=Math.min(1,Math.max(0,(p-.15)/.5)), e=k*k*(3-2*k), on=k>.5;
+      spin.style.transform='rotateY('+(still.matches?(on?180:0):e*180)+'deg)';
       sides.forEach(function(x){ x.inert=(x.getAttribute('data-side')==='back')!==on; }); }
-    c.addEventListener('click',flip); b.addEventListener('click',flip); })();
+    function ask(){ if(!q) q=requestAnimationFrame(draw); }
+    window.addEventListener('scroll',ask,{passive:true}); window.addEventListener('resize',ask); draw(); })();
 """
 def shell(t):
-    if '// intro: flip' not in t: t=t.replace("  // tabs\n",FLIP+"  // tabs\n",1)
+    t=re.sub(r'  // intro: .*?(?=  // tabs\n)','',t,count=1,flags=re.S); t=t.replace("  // tabs\n",FLIP+"  // tabs\n",1)
     css=(R/'additions.css').read_text()
     if '/* Added Dec 2026' in t: t=re.sub(r'\n/\* Added Dec 2026.*?(?=</style>)',lambda m:css,t,count=1,flags=re.S)
     else: k=t.index('</style>',t.index('.sr-only{position')); t=t[:k]+css+t[k:]
@@ -61,5 +64,7 @@ def shell(t):
     t=t.replace("if(h==='in-progress' || h==='past-projects'){","if(h==='client-work' || h==='class-projects' || h==='in-progress' || h==='past-projects'){").replace("h==='in-progress'?'tab-now':'tab-past'","(h==='client-work' || h==='in-progress')?'tab-now':'tab-past'")
     if 'data-src' not in t.split('<script>')[-1]: t=t.replace("      current = name;\n","      current = name;\n      document.querySelectorAll('video').forEach(function(x){ x.pause(); });\n      if(name==='beary') document.querySelectorAll('iframe[data-src]').forEach(function(x){ x.src=x.getAttribute('data-src'); x.removeAttribute('data-src'); });\n",1)
     return t
+for i,_,_ in PAGES:
+    s=re.sub(rf'(data-view="{i}".*?<a class="back" href=")#[a-z-]+',lambda m:m.group(1)+('#client-work' if i in('usability','field') else '#class-projects'),s,count=1,flags=re.S)
 s=shell(s); f.write_text(s)
 g=R/'shell.html'; g.write_text(shell(g.read_text())); print('built',len(s))

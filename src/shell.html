@@ -629,27 +629,22 @@ body.on-contact footer.site{display:none}
 @media (min-width:760px){.reflow .project .mapwrap::before{display:none}.reflow .project .jmap{min-width:0}}
 .reflow .project .gantt{grid-template-columns:1fr;gap:8px}.reflow .project .gantt b,.reflow .project .gantt span{display:none}.reflow .project .gantt i,.reflow .project .gantt u{grid-column:1!important;justify-self:start}
 @media (max-width:560px){.dropmenu{left:auto;right:-60px}}
-.flipintro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px clamp(40px,6vw,96px);align-items:center;padding-block:clamp(28px,4vw,64px) clamp(56px,6vw,88px)}
-.fi-text{display:grid}
-.fi-side{grid-area:1/1;align-self:center;transition:opacity .35s ease .25s,visibility 0s,translate .45s cubic-bezier(.2,.7,.2,1) .25s}
-.fi-side[inert]{opacity:0;visibility:hidden;translate:0 10px;transition:opacity .2s ease,visibility 0s linear .2s,translate .2s}
-.intro .fi-side h1,.intro .fi-side h2{font-size:clamp(36px,4.6vw,62px);font-weight:500;line-height:1.05;letter-spacing:-.02em;margin:0}
-.intro .fi-side p{font-size:clamp(16px,1.35vw,19px);line-height:1.5;margin-top:16px}
-.intro .fi-side .fi-lead{font-size:clamp(20px,1.9vw,26px);line-height:1.3;color:var(--text);margin-top:18px;text-wrap:balance}
-.intro .fi-side .intro-role{font-size:15px;margin-top:22px}
-.fi-photo{display:flex;flex-direction:column;align-items:center;gap:20px}
-.fi-card{all:unset;box-sizing:border-box;cursor:pointer;width:100%;max-width:420px;aspect-ratio:1;perspective:1400px;border-radius:50%}
-.fi-card:focus-visible{outline:2px solid var(--text);outline-offset:6px}
-.fi-in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.35,.1,.2,1)}
-.flipped .fi-in{transform:rotateY(180deg)}
+.flipintro{height:190vh;height:190svh;margin-bottom:clamp(24px,4vw,56px)}
+.fi-stage{position:sticky;top:20px;height:calc(100vh - 110px);height:calc(100svh - 110px);min-height:500px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3.2vh,34px);padding-inline:28px;text-align:center}
+.fi-card{flex:none;width:min(40vh,380px,66vw);width:min(40svh,380px,66vw);aspect-ratio:1;perspective:1400px}
+.fi-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
 .fi-face{position:absolute;inset:0;border-radius:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px -18px rgba(20,20,20,.35)}
 .fi-back{transform:rotateY(180deg)}
 .fi-face img,.fi-face svg{width:100%;height:100%;object-fit:cover;display:block}
-.fi-btn{font:inherit;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--text);border:1px solid color-mix(in srgb,var(--text) 25%,transparent);border-radius:99px;padding:10px 20px;cursor:pointer;transition:background-color .2s ease,color .2s ease}
-.fi-btn:hover{background:var(--text);color:#fff}
-.fi-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:820px){.flipintro{grid-template-columns:1fr;gap:32px}.fi-photo{order:-1}.fi-card{max-width:260px}.fi-side{align-self:start}}
-@media (prefers-reduced-motion:reduce){.fi-in,.fi-side,.fi-side[inert]{transition:none}}
+.fi-text.intro{display:grid;width:100%;max-width:720px;padding:0}
+.fi-side{grid-area:1/1;transition:opacity .35s ease .1s,visibility 0s,translate .4s cubic-bezier(.2,.7,.2,1) .1s}
+.fi-side[inert]{opacity:0;visibility:hidden;translate:0 10px;transition:opacity .2s ease,visibility 0s linear .2s,translate .2s}
+.intro .fi-side h1,.intro .fi-side h2{font-size:clamp(32px,min(4.4vw,6.4vh),60px);font-weight:500;line-height:1.05;letter-spacing:-.02em;margin:0;max-width:none;text-wrap:balance}
+.intro .fi-side p{font-size:clamp(15px,min(1.3vw,2.1vh),18px);line-height:1.5;margin:12px auto 0;max-width:40em}
+.intro .fi-side .fi-lead{font-size:clamp(18px,min(1.8vw,2.8vh),25px);line-height:1.3;color:var(--text);max-width:28em;text-wrap:balance}
+.intro .fi-side .intro-role{font-size:14px;margin-top:14px}
+@media (max-height:700px) and (max-width:820px){.fi-card{width:26svh}}
+@media (prefers-reduced-motion:reduce){.fi-side,.fi-side[inert]{transition:none}}
 </style>
 
 <header class="site">
@@ -696,11 +691,14 @@ body.on-contact footer.site{display:none}
   window.addEventListener('resize', function(){ frames.forEach(fit); });
   frames.forEach(fit);
 
-  // intro: flip between Gianna and Coach Gi
-  (function(){ var r=document.getElementById('intro'); if(!r) return; var c=r.querySelector('.fi-card'), b=r.querySelector('.fi-btn'), l=b.querySelector('span'), sides=r.querySelectorAll('.fi-side');
-    function flip(){ var on=r.classList.toggle('flipped'); c.setAttribute('aria-pressed',on); c.setAttribute('aria-label', on?'Flip the photo back to Gianna':'Flip the photo to meet Coach Gi'); l.textContent=on?'Back to Gianna':'Meet Coach Gi';
+  // intro: scrolling spins the photo from Gianna to Coach Gi
+  (function(){ var r=document.getElementById('intro'); if(!r) return; var st=r.querySelector('.fi-stage'), spin=r.querySelector('.fi-in'), sides=r.querySelectorAll('.fi-side'), still=matchMedia('(prefers-reduced-motion: reduce)'), q=0;
+    function draw(){ q=0; var room=r.offsetHeight-st.offsetHeight; if(room<=0) return;
+      var p=Math.min(1,Math.max(0,(20-r.getBoundingClientRect().top)/room)), k=Math.min(1,Math.max(0,(p-.15)/.5)), e=k*k*(3-2*k), on=k>.5;
+      spin.style.transform='rotateY('+(still.matches?(on?180:0):e*180)+'deg)';
       sides.forEach(function(x){ x.inert=(x.getAttribute('data-side')==='back')!==on; }); }
-    c.addEventListener('click',flip); b.addEventListener('click',flip); })();
+    function ask(){ if(!q) q=requestAnimationFrame(draw); }
+    window.addEventListener('scroll',ask,{passive:true}); window.addEventListener('resize',ask); draw(); })();
   // tabs
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs [role="tab"]'));
   function select(t){
