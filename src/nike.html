@@ -1,0 +1,133 @@
+<section class="s cover">
+  <div class="wrap cover-grid">
+    <div class="cover-main">
+      <span class="pill">Class project</span>
+      <p class="eyebrow">HF 780 Qualitative Research · Nike</p>
+      <h1>What makes clothing feel relevant, and where does AI belong in finding out?</h1>
+      <p class="lede">Four research activities on one brief. I used Claude and Microsoft Copilot to move faster, and kept every interpretation mine.</p>
+      <div class="stack"><p class="lab">How to read this page</p><div class="keys"><span class="k-data">Evidence</span><span class="k-claude">Claude</span><span class="k-copilot">Copilot</span><span class="k-me">My decision</span></div></div>
+      <p class="byline">Course project. Not commissioned by or affiliated with Nike.</p>
+    </div>
+    <dl class="cover-side">
+      <div class="first"><dt class="lab">The brief</dt><dd class="strong">How does Nike fit, or fail to fit, into what feels relevant to people today?</dd></div>
+      <div><dt class="lab">The question I added</dt><dd>How might AI speed up qualitative analysis without taking over the researcher’s judgment?</dd></div>
+      <div><dt class="lab">Methods</dt><dd>2 interviews, in-store observation of 4 shoppers, 5-day diary study</dd></div>
+      <div><dt class="lab">Tools</dt><dd>Claude, Microsoft Copilot, Vercel</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap">
+    <p class="eyebrow">01 · Research design</p>
+    <h2 class="t">What people say, do and live</h2>
+    <div class="body">
+      <div class="grid g3">
+        <div class="box top"><p class="lab">Say</p><h3>2 interviews</h3><p class="m">Two people who grew up with Nike. Why do loyal customers drift?</p><p class="q">“my dad kind of was loyal to Nike, then I became loyal to Nike.”</p></div>
+        <div class="box top"><p class="lab">Do</p><h3>In-store observation</h3><p class="m">Four shoppers at an outlet store, logged as field notes. How do they decide?</p><p class="q">“feeling unzipping, feeling inside”</p></div>
+        <div class="box top"><p class="lab">Live</p><h3>5-day diary</h3><p class="m">One participant logged what she wore and why. I never named Nike to her.</p><p class="q">“I had the energy today so I made something cute.”</p></div>
+      </div>
+      <div class="stack"><p class="lab">The loop I ran for the diary analysis</p>
+        <div class="flow">
+          <div class="box"><span class="tagk k-data">Evidence</span><h3>My data</h3><p class="m">Entries, notes and my first pass</p></div><i class="arr" aria-hidden="true"></i>
+          <div class="box"><span class="tagk k-claude">Claude</span><h3>Organize</h3><p class="m">Code tables, charts, drafts</p></div><i class="arr" aria-hidden="true"></i>
+          <div class="box"><span class="tagk k-copilot">Copilot</span><h3>Second read</h3><p class="m">Critique and other framings</p></div><i class="arr" aria-hidden="true"></i>
+          <div class="box"><span class="tagk k-me">Me</span><h3>Decide</h3><p class="m">Keep, change or reject against the raw data</p></div><i class="arr" aria-hidden="true"></i>
+          <div class="box"><span class="tagk k-claude">Claude</span><h3>Refine</h3><p class="m">Repeat until it holds up</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s dark">
+  <div class="wrap">
+    <p class="eyebrow">02 · Prompting a research tool</p>
+    <h2 class="t">I built the diary site by talking to Claude</h2>
+    <p class="lede">These are my prompts as I typed them. Each round fixed something that would have cost me data.</p>
+    <div class="body">
+      <div class="toolgrid">
+        <div class="stack prompts">
+          <div class="prompt"><p class="who">Round 1 · my prompt</p><p class="say">for this assignment im thinking of creating a website where my participant (only one participant) can upload images audio messages or videos for each day of the week</p><p class="out"><b>What came back</b> A prototype tied to Monday to Friday, with photo and memo required.</p></div>
+          <div class="prompt"><p class="who">Round 2 · my prompts</p><p class="say">can you build the whole thing through tally</p><p class="say">it doenst look like tally has a voice memo record button</p><p class="out"><b>What came back</b> A dead end. No audio recording, so we moved to Vercel.</p></div>
+          <div class="prompt"><p class="who">Round 3 · my prompts</p><p class="say">make it so that everything is optional</p><p class="say">i want the participant to be okay missing a day</p><p class="out"><b>What came back</b> In-page recording, nothing required, and Day 1 to 5 instead of dates.</p></div>
+        </div>
+        <figure class="phonefig"><img src="img/nike-diary.webp" loading="lazy" alt="Welcome page of the diary site, titled My Week in Outfits, Day 1 of 5, with three short steps and a note that every step is optional"><figcaption>The live welcome page. She completed all 5 entries.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <p class="eyebrow">03 · Prompting the analysis</p>
+    <h2 class="t">Asking for the why, not a summary</h2>
+    <div class="body">
+      <div class="grid g2">
+        <div class="prompt light"><p class="who">To Claude</p><p class="say">can you access the results can we start building the analysis</p><p class="say">i want this to be highly visual and we need to include more about the why</p><p class="out"><b>What it surfaced</b> She never once tapped “Who I’ll see” as a reason. Style showed up only on the day she had energy.</p></div>
+        <div class="prompt light cop"><p class="who">To Copilot</p><p class="say">I think the data is good here but the findings are surface level.</p><p class="out"><b>What changed</b> “Comfort and routine decide what she wears” became “Clothing is a tool for managing the demands of everyday life.”</p></div>
+      </div>
+      <div class="callout"><p class="lab">My decision</p><p class="mid strong">I checked every quote and count against her raw entries before using any of it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap">
+    <p class="eyebrow">04 · Where I overruled it</p>
+    <h2 class="t">“Not mentioned” isn’t “rejected”</h2>
+    <p class="lede">Claude’s first table said Nike had “Lost to a trusted pair.” The diary never asked about Nike, so it couldn’t show that.</p>
+    <div class="body">
+      <div class="flow">
+        <div class="box"><span class="tagk k-claude">Claude</span><h3>Reads silence as a loss</h3><p class="m">“Not part of her style”</p></div><i class="arr" aria-hidden="true"></i>
+        <div class="box"><span class="tagk k-copilot">Copilot</span><h3>Flags the tone</h3><p class="m">“Make Figure 5 a little less assertive.”</p></div><i class="arr" aria-hidden="true"></i>
+        <div class="box"><span class="tagk k-me">My prompt</span><h3>I question the claim</h3><p class="m">“what does never named never worn mean under where nike could fit”</p></div><i class="arr" aria-hidden="true"></i>
+        <div class="box hl"><span class="tagk k-me">My decision</span><h3>Cut the column</h3><p>If the study didn’t ask, the page doesn’t claim it.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <p class="eyebrow">05 · One finding, five rounds</p>
+    <h2 class="t">How a finding got sharper</h2>
+    <div class="body">
+      <ol class="rounds">
+        <li><span class="tagk k-claude">Claude</span><p>Comfort and routine decide what she wears, and value brands win by fitting into that routine</p><em>First draft from the coded entries</em></li>
+        <li><span class="tagk k-copilot">Copilot</span><p>Nike is competing in a decision process where brand barely plays a role</p><em>After I called the findings “surface level”</em></li>
+        <li><span class="tagk k-me">Me</span><p>Brands stay relevant by meeting people where they are and fitting naturally into everyday life</p><em>“i want finding 1 to be more about brands needing to meet people where theyre at”</em></li>
+        <li><span class="tagk k-me">Me</span><p>Everyday relevance beats brand image</p><em>“make the themes and findings more concise, distinct, and reader-friendly”</em></li>
+        <li class="last"><span class="tagk k-me">Final</span><p>Clothing is a tool for managing the demands of everyday life</p><em>Tied back to three themes</em></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap">
+    <p class="eyebrow">06 · What the methods say together</p>
+    <h2 class="t">Two findings that held across all three</h2>
+    <div class="body">
+      <div class="grid g2">
+        <div class="box outline"><p class="lab">Finding 1</p><h3>Comfort is required. Expression is conditional.</h3><p class="m">Comfort and fit get tested every time. Style shows up when the occasion or her energy allows.</p><p class="q">“they have to stretch and move with my body”</p></div>
+        <div class="box outline"><p class="lab">Finding 2</p><h3>Trust is earned by proof and kept by routine.</h3><p class="m">Family, sports and friends introduce a brand. Only products that keep proving themselves stay. A brand can lose relevance without ever being rejected.</p><p class="q">“I don’t really care about the brand anymore.”</p></div>
+      </div>
+      <p class="note">These come from a handful of people across different methods, so I treat them as patterns to test. One participant’s sneakers came from my own recommendation, and I read that example with caution.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <p class="eyebrow">07 · Reflection</p>
+    <h2 class="t">Fast drafts, careful claims</h2>
+    <div class="body">
+      <div class="grid g3">
+        <div class="rule"><p class="lab">Where AI sped me up</p><h3>Building and structuring</h3><p class="m">A working diary site, code tables and charts, straight from raw entries.</p></div>
+        <div class="rule"><p class="lab">Where it slipped</p><h3>Claiming too much</h3><p class="m">Both tools wrote confident lines about what was missing. That’s where I check hardest now.</p></div>
+        <div class="rule"><p class="lab">What stayed mine</p><h3>What the evidence supports</h3><p class="m">Study design, participant privacy, my own bias, and every keep, change or reject.</p></div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,134 @@
+<section class="s cover">
+  <div class="wrap cover-grid">
+    <div class="cover-main">
+      <span class="pill">Class project</span>
+      <p class="eyebrow">HF 764 · Bipolar wellness companion</p>
+      <h1>A diagnosis doesn’t come with understanding</h1>
+      <p class="lede">Beary is a wellness companion for people living with bipolar disorder. It helps them check in, see their own patterns, and walk into a visit prepared.</p>
+      <div class="stack"><p class="lab">What we did</p><div class="chips"><span>Concept and strategy</span><span>Usability testing</span><span>Conversation design in Voiceflow</span><span>App built with Claude</span><span>Style guide</span><span>Demo video</span></div></div>
+      <p class="byline">Team of three · Fall 2026 · Class prototype, not a medical product</p>
+    </div>
+    <figure class="bearfig"><img src="img/beary-bear.webp" alt="Beary, a small white bear in a blue knit hat and scarf, sitting in the snow"></figure>
+  </div>
+</section>
+
+<section class="s dark">
+  <div class="wrap">
+    <p class="eyebrow">01 · The final video</p>
+    <h2 class="t">Meet Beary in 75 seconds</h2>
+    <div class="body">
+      <video class="demo" controls preload="none" playsinline poster="img/beary-poster.webp" src="img/beary-demo.mp4" aria-label="Beary demo video: daily check-ins, insights, patterns and the chat"></video>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <p class="eyebrow">02 · Try it</p>
+    <h2 class="t">Click through the prototype</h2>
+    <div class="body">
+      <div class="trygrid">
+        <div class="device"><iframe src="about:blank" data-src="beary-prototype/index.html?mode=alex" title="Beary clickable prototype"></iframe></div>
+        <div class="stack">
+          <p class="lab">Three things to try</p>
+          <div class="box"><h3>1. Log how you feel</h3><p class="m">Open Check-in and tap a spot on the mood and energy map.</p></div>
+          <div class="box"><h3>2. Find a pattern</h3><p class="m">Open Patterns and switch between 7, 14 and 30 days.</p></div>
+          <div class="box"><h3>3. Talk to Beary</h3><p class="m">Pick Learn &amp; Explore and ask “What is hypomania?” Then start over with Vent &amp; Reflect and type “It’s been a rough week.”</p></div>
+          <p class="note">The records belong to a fictional person. Chat replies are recorded from our demo, so nothing you type is sent to an AI or saved.</p>
+          <p><a class="textlink" href="beary-prototype/index.html?mode=alex" target="_blank" rel="noopener">Open the prototype full screen ↗︎</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap">
+    <p class="eyebrow">03 · How the chatbot decides</p>
+    <h2 class="t">One bear, two ways of helping</h2>
+    <p class="lede">Someone asking a question needs an answer. Someone having a hard week needs to be heard. We gave each its own path, so Beary doesn’t lecture when it should listen.</p>
+    <div class="body">
+      <div class="route">
+        <div class="rnode wide"><p class="lab">Every message</p><h3>Someone types or taps</h3></div>
+        <i class="rdown" aria-hidden="true"></i>
+        <div class="rsplit">
+          <div class="rnode safe"><p class="lab">Safety check, in the app</p><h3>Does it contain crisis wording?</h3><p>This runs before anything reaches the AI.</p></div>
+          <i class="arr" aria-hidden="true"></i>
+          <div class="rnode stop"><p class="lab">If yes</p><h3>Stop and show 988 and 911</h3><p>A person, not a bot.</p></div>
+        </div>
+        <i class="rdown" aria-hidden="true"></i>
+        <div class="rnode wide main"><p class="lab">If no, on to the Voiceflow agent</p><h3>“What would you like to do?”</h3></div>
+        <div class="rbranches">
+          <div class="rnode guide"><p class="lab">The guide</p><h3>Learn &amp; Explore</h3><p><b>Job:</b> explain, in plain language, with a source</p><ul><li>Offers topics: bipolar basics, mood episodes, clinical terms, treatment options, self-management</li><li>Names its source, such as NIMH or MedlinePlus</li><li>Ends with a next question to explore</li></ul></div>
+          <div class="rnode listen"><p class="lab">The listener</p><h3>Vent &amp; Reflect</h3><p><b>Job:</b> make room, without fixing or judging</p><ul><li>Asks if they’re ready to share or need a moment</li><li>Reflects back what it heard</li><li>Lets them keep going, skip details, or take a break</li></ul></div>
+          <div class="rnode prep"><p class="lab">The organizer</p><h3>Prepare for your visit</h3><p><b>Job:</b> turn thoughts into questions for a clinician</p><ul><li>Gathers what’s been on their mind</li><li>Builds questions to bring along</li></ul></div>
+        </div>
+        <p class="note">Mapped from the live chat. Beary never diagnoses or gives medical advice.</p>
+      </div>
+      <div class="shots4">
+        <figure><img src="img/beary-menu.webp" loading="lazy" alt="Beary greets the person and offers Learn and Explore, Vent and Reflect, or Prepare for your visit"><figcaption><b>The menu.</b> Three clear choices, plus an open text box.</figcaption></figure>
+        <figure><img src="img/beary-learn.webp" loading="lazy" alt="After choosing Learn and Explore, Beary offers five topic buttons"><figcaption><b>Guide.</b> Topics first, so nobody faces a blank box.</figcaption></figure>
+        <figure><img src="img/beary-hypo.webp" loading="lazy" alt="Beary explains hypomania in plain language and cites NIMH, WHO, MedlinePlus and DBSA"><figcaption><b>Guide.</b> A plain answer with its sources in the text.</figcaption></figure>
+        <figure><img src="img/beary-rough.webp" loading="lazy" alt="After the person says it has been a rough week, Beary reflects that back and offers to keep listening or take a break"><figcaption><b>Listener.</b> It reflects first, then lets them choose.</figcaption></figure>
+      </div>
+      <p class="note">Screens from the app, showing replies recorded from our Voiceflow agent.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <p class="eyebrow">04 · Testing</p>
+    <h2 class="t">Three people with a diagnosis and one clinician changed our direction</h2>
+    <p class="lede">Everyone finished the core tasks. The harder feedback was about effort, reading load and tone.</p>
+    <div class="body">
+      <div class="changes">
+        <div class="chh"><span>What we heard</span><span></span><span>What we changed</span></div>
+        <div class="ch"><p><b>3 of 3</b> looked for sleep in the daily check-in, not in Patterns</p><i class="arr" aria-hidden="true"></i><p>Sleep, medication, food and exercise all live in one check-in</p></div>
+        <div class="ch"><p><b>2 of 3</b> wanted graphs, not paragraphs, and the clinician agreed</p><i class="arr" aria-hidden="true"></i><p>Patterns opens with a mood and energy map, then trends</p></div>
+        <div class="ch"><p><b>2 of 3</b> couldn’t tell Patterns and Summary apart</p><i class="arr" aria-hidden="true"></i><p>Merged into one tab with a PDF export</p></div>
+        <div class="ch"><p>Cheerful phrasing backfired. Plain lines worked.</p><i class="arr" aria-hidden="true"></i><p>A calmer voice that’s upfront about its limits</p></div>
+      </div>
+      <p class="note">A small convenience sample, so we used it to choose what to fix next, not to prove the app works.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s dark">
+  <div class="wrap">
+    <p class="eyebrow">05 · Building with Claude</p>
+    <h2 class="t">From a quiet home screen to one that answers back</h2>
+    <p class="lede">We built the app in code with Claude and kept every version. By December the change log had passed 200 entries.</p>
+    <div class="body">
+      <div class="shots4 iter">
+        <figure><img src="img/beary-it01.webp" loading="lazy" alt="First low-fidelity home screen: a small bear on a hill with two buttons"><figcaption><b>Oct 15.</b> The bear and a blank box.</figcaption></figure>
+        <figure><img src="img/beary-it04.webp" loading="lazy" alt="Later home screen: a larger bear with Daily Checks and Summary buttons"><figcaption><b>Oct 28.</b> A clearer bear, now the guide.</figcaption></figure>
+        <figure><img src="img/beary-it10.webp" loading="lazy" alt="Home screen after testing: a check-in card, a sleep and mood pattern and a week view"><figcaption><b>Nov 9.</b> After testing, data moves to Home.</figcaption></figure>
+        <figure><img src="img/beary-home.webp" loading="lazy" alt="Final home screen: yesterday at a glance, next visit and reminders"><figcaption><b>Final.</b> Yesterday, your next visit, what’s due.</figcaption></figure>
+      </div>
+      <div class="stack"><p class="lab">From the change log</p>
+        <div class="grid g3 logs">
+          <div class="prompt"><p class="who">Nov 16</p><p class="say">Chat tab talks to the Voiceflow agent in Beary’s own interface (crisis check stays local)</p><p class="out"><b>Why it matters</b> Safety never waits on an AI reply.</p></div>
+          <div class="prompt"><p class="who">Nov 17</p><p class="say">After a reply, scroll to the start of the reply instead of the bottom</p><p class="out"><b>Why it matters</b> Long answers can be read from the top.</p></div>
+          <div class="prompt"><p class="who">Dec 7</p><p class="say">Key insights: clearer wording, only research-backed pairings</p><p class="out"><b>Why it matters</b> The app doesn’t hint at links it can’t support.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <p class="eyebrow">06 · Designing for someone vulnerable</p>
+    <h2 class="t">Four limits we set on purpose</h2>
+    <div class="body">
+      <div class="grid g4">
+        <div class="box top"><h3>Sources, always</h3><p class="m">Answers draw on trusted health organizations and say which.</p></div>
+        <div class="box top"><h3>Clear limits</h3><p class="m">No diagnosis, no prediction, no medication advice.</p></div>
+        <div class="box top"><h3>Built to step back</h3><p class="m">Points people to their care team and to other people.</p></div>
+        <div class="box top"><h3>Low effort</h3><p class="m">A check-in takes a few taps, even on a hard day.</p></div>
+      </div>
+      <div class="callout"><p class="lab">What’s still open</p><p class="mid strong">The crisis wording needs review by a clinician, and the redesign needs a second round with new participants.</p></div>
+    </div>
+  </div>
+</section>
