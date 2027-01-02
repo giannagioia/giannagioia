@@ -65,9 +65,9 @@ BALL='<svg viewBox="0 0 400 400" role="img" aria-label="A basketball"><rect widt
 intro=(R/'intro.html').read_text().strip().replace('{{coach}}','<img src="img/coach-gi.webp" alt="Gianna coaching high school girls basketball">' if coach.exists() else BALL)
 if '<!--intro-->' in s: s=re.sub(r'<!--intro-->.*?<!--/intro-->',lambda m:intro,s,count=1,flags=re.S)
 else: s=re.sub(r'<div class="wrap intro">.*?</div>',lambda m:intro,s,count=1,flags=re.S)
-FLIP="""  // touch tablets: first tap opens a square, second tap goes to the project
+FLIP="""  // intro: the photo spins down and lands as Coach Gi, then both stay
+  // touch tablets: first tap opens a square, second tap goes to the project
   if(matchMedia('(hover:none) and (min-width:700px)').matches) document.addEventListener('click',function(e){ var q=e.target.closest&&e.target.closest('.w-sq'); document.querySelectorAll('.w-sq.open').forEach(function(x){ if(x!==q) x.classList.remove('open'); }); if(q && !q.classList.contains('open')){ e.preventDefault(); q.classList.add('open'); } },true);
-  // intro: the photo spins down and lands as Coach Gi, then both stay
   (function(){ var r=document.getElementById('intro'); if(!r || !r.animate || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var a=r.querySelector('.p1'), z=r.querySelector('.p2'), coin=r.querySelector('.coin'); r.classList.add('wait');
     function land(){ r.classList.remove('wait','fall'); r.classList.add('landed'); }
