@@ -25,3 +25,7 @@ Class projects:
 - `src/`: page sources. After editing `usability`, `field`, `nike`, `beary` or `additions.css`, run `python3 src/build.py` to rebuild `index.html`.
 
 Job board screens are adapted from "Jobpilot – Job Portal Figma UI Template" by Templatecookie (Figma Community), CC BY 4.0.
+
+## Home page
+
+`src/intro.html` (the two photos) and `src/home.html` (story, project squares, questions, process) are assembled by `python3 src/build.py`. The project squares are listed in `src/build.py`; the process drawings are in `src/art.py`. Claude, ChatGPT and Copilot logos belong to their owners and are shown only to name the tools used.
