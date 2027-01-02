@@ -55,7 +55,7 @@ SQ=''.join(square(k+1,*r) for k,r in enumerate([
 COURT='<svg class="court" viewBox="0 0 500 600" aria-hidden="true"><circle cx="250" cy="300" r="240"/><path d="M250 60V540M10 300H490M88 122C190 230 190 370 88 478M412 122C310 230 310 370 412 478"/></svg>'
 CLOSE='<section class="hwrap hsec talk" id="talk"><h2>Tell me a story I haven’t heard.</h2><div class="cbtns"><a href="mailto:ggioia@falcon.bentley.edu?subject=Let%27s%20Connect">Email me</a><a href="https://www.linkedin.com/in/gianna-gioia-bentley/" target="_blank" rel="noopener">LinkedIn</a><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></div></section>'
 H=(R/'home.html').read_text()
-for k,v in {'squares':SQ,'bed':art.BED,'slides':art.SLIDES,'close':CLOSE,'court':COURT,'bed0':art.BED_BEFORE,'bed1':art.BED_AFTER}.items(): H=H.replace('{{'+k+'}}',v)
+for k,v in {'squares':SQ,'bed':art.BED,'slides':art.SLIDES,'close':CLOSE,'court':COURT,'wall':art.WALL,'bed0':art.BED_BEFORE,'bed1':art.BED_AFTER}.items(): H=H.replace('{{'+k+'}}',v)
 home='<!--work-->'+H+'<!--/work-->'
 if '<!--work-->' in s: s=re.sub(r'<!--work-->.*?<!--/work-->',lambda m:home,s,count=1,flags=re.S)
 else:
@@ -65,7 +65,9 @@ BALL='<svg viewBox="0 0 400 400" role="img" aria-label="A basketball"><rect widt
 intro=(R/'intro.html').read_text().strip().replace('{{coach}}','<img src="img/coach-gi.webp" alt="Gianna coaching high school girls basketball">' if coach.exists() else BALL)
 if '<!--intro-->' in s: s=re.sub(r'<!--intro-->.*?<!--/intro-->',lambda m:intro,s,count=1,flags=re.S)
 else: s=re.sub(r'<div class="wrap intro">.*?</div>',lambda m:intro,s,count=1,flags=re.S)
-FLIP="""  // intro: the photo spins down and lands as Coach Gi, then both stay
+FLIP="""  // touch tablets: first tap opens a square, second tap goes to the project
+  if(matchMedia('(hover:none) and (min-width:700px)').matches) document.addEventListener('click',function(e){ var q=e.target.closest&&e.target.closest('.w-sq'); document.querySelectorAll('.w-sq.open').forEach(function(x){ if(x!==q) x.classList.remove('open'); }); if(q && !q.classList.contains('open')){ e.preventDefault(); q.classList.add('open'); } },true);
+  // intro: the photo spins down and lands as Coach Gi, then both stay
   (function(){ var r=document.getElementById('intro'); if(!r || !r.animate || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var a=r.querySelector('.p1'), z=r.querySelector('.p2'), coin=r.querySelector('.coin'); r.classList.add('wait');
     function land(){ r.classList.remove('wait','fall'); r.classList.add('landed'); }
@@ -84,11 +86,11 @@ def shell(t):
     css=(R/'additions.css').read_text()
     if '/* Added Dec 2026' in t: t=re.sub(r'\n/\* Added Dec 2026.*?(?=</style>)',lambda m:css,t,count=1,flags=re.S)
     else: k=t.index('</style>',t.index('.sr-only{position')); t=t[:k]+css+t[k:]
-    menu='<div class="dropmenu" aria-label="Work">\n          <a href="#projects">Selected work</a>\n          <span class="dsep" role="separator"></span>\n'+''.join(f'          <a href="#{i}">{l}</a>\n' for i,l,_ in PAGES[:2])+''.join(f'          <a href="#{i}">{l}</a>\n' for i,l,_ in PAGES[2:])+'          <span class="dsep" role="separator"></span>\n          <a href="#process">How I think</a>\n          <a href="#questions">What I’m curious about</a>\n          <a href="#beyond">Beyond the screen</a>\n'+'        </div>'
+    menu='<div class="dropmenu" aria-label="Work">\n          <a href="#projects">Selected Work</a>\n          <span class="dsep" role="separator"></span>\n'+''.join(f'          <a href="#{i}">{l}</a>\n' for i,l,_ in PAGES[:2])+''.join(f'          <a href="#{i}">{l}</a>\n' for i,l,_ in PAGES[2:])+'          <span class="dsep" role="separator"></span>\n          <a href="#process">How I Think</a>\n          <a href="#questions">What I’m Curious About</a>\n          <a href="#beyond">Beyond the Screen</a>\n'+'        </div>'
     t=re.sub(r'<div class="dropmenu".*?</div>',lambda m:menu,t,count=1,flags=re.S)
     t=re.sub(r"var tb=document.*?if\(tb\) tb\.click\(\);\s*var tl=document\.querySelector\('\.tabs'\);","var tl=document.getElementById((h==='client-work' || h==='in-progress')?'sec-client':'sec-class');",t,count=1,flags=re.S)
-    t=re.sub(r"if\(h==='client-work'[^{]*\{","if(/^(projects|story|questions|process|beyond|client-work|class-projects|in-progress|past-projects)$/.test(h)){",t,count=1)
-    t=re.sub(r"var tl=document\.getElementById\(.*?\);(?= if\(tl\))","var tl=document.getElementById(/^(story|questions|process|beyond)$/.test(h)?h:'projects');",t,count=1)
+    t=re.sub(r"if\(h==='client-work'[^{]*\{","if(/^(projects|story|questions|process|beyond|aboutme|client-work|class-projects|in-progress|past-projects)$/.test(h)){",t,count=1)
+    t=re.sub(r"var tl=document\.getElementById\(.*?\);(?= if\(tl\))","var tl=document.getElementById(/^(story|questions|process|beyond|aboutme)$/.test(h)?h:'projects');",t,count=1)
     t=re.sub(r"usability:'[^']*'","usability:'Software Usability Testing · Gianna Gioia'",t)
     if "beary:'Beary" not in t: t=t.replace("fuelem:'Fuel Em ·","beary:'Beary · Gianna Gioia', nike:'Nike · Gianna Gioia', fuelem:'Fuel Em ·",1)
     t=t.replace("if(h==='in-progress' || h==='past-projects'){","if(h==='client-work' || h==='class-projects' || h==='in-progress' || h==='past-projects'){").replace("h==='in-progress'?'tab-now':'tab-past'","(h==='client-work' || h==='in-progress')?'tab-now':'tab-past'")
