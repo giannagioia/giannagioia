@@ -28,4 +28,4 @@ Job board screens are adapted from "Jobpilot – Job Portal Figma UI Template" b
 
 ## Home page
 
-`src/intro.html` (the two photos) and `src/home.html` (story, project squares, questions, process) are assembled by `python3 src/build.py`. The project squares are listed in `src/build.py`; the process drawings are in `src/art.py`. Claude, ChatGPT and Copilot logos belong to their owners and are shown only to name the tools used.
+`src/intro.html` (the two photos) and `src/home.html` (story, selected work, how I think, what I’m curious about, beyond the screen) are assembled by `python3 src/build.py`. The project squares are listed in `src/build.py`; the process drawings are in `src/art.py`. Claude, ChatGPT and Copilot logos belong to their owners and are shown only to name the tools used.
